@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Marks the page as "JavaScript is on" so scroll-reveal animations can start hidden safely. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- ===== SEO (English defaults; script.js swaps these when the language changes) ===== -->
+  <title>Yash Cookies | Premium Freshly Baked Cookies</title>
+  <meta name="description" content="Yash Cookies bakes handmade premium cookies with quality ingredients. Browse our flavours, add your favourites to the cart and sweeten your day.">
+  <meta name="theme-color" content="#FFF8EE">
+
+  <!-- ===== Open Graph / social sharing ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yash Cookies">
+  <meta property="og:title" content="Yash Cookies | Premium Freshly Baked Cookies">
+  <meta property="og:description" content="Yash Cookies bakes handmade premium cookies with quality ingredients. Browse our flavours, add your favourites to the cart and sweeten your day.">
+  <meta property="og:locale" content="en_MY">
+  <!-- When your site is live, add:  <meta property="og:image" content="https://YOUR-DOMAIN/images/share.jpg">  (must be a full URL) -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23B8753A'/%3E%3Ccircle cx='11' cy='12' r='2.5' fill='%234A2C20'/%3E%3Ccircle cx='20' cy='11' r='2' fill='%234A2C20'/%3E%3Ccircle cx='17' cy='20' r='2.7' fill='%234A2C20'/%3E%3Ccircle cx='9' cy='20' r='1.8' fill='%234A2C20'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Playfair Display (headings) + Inter (body). Noto fonts cover Chinese and Tamil text. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+Tamil:wght@400;500;700&family=Noto+Serif+Tamil:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- =====================================================================
+       HOW TRANSLATION WORKS IN THIS FILE
+       Any element with  data-i18n="some.key"  gets its text replaced by
+       script.js using the matching entry in the UI_TEXT dictionary.
+       Other versions:  data-i18n-placeholder, data-i18n-aria-label, data-i18n-alt.
+       The English words written here are only the default/fallback.
+       ===================================================================== -->
+
+  <!-- Icon library (SVG sprite). Used everywhere with <use href="#i-name">. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2.4-4.8.2 1.8 1 2.6 1.8 2.8C11 8 10.6 5 12 2z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 21c0-9 5-15 15-16 0 10-6 16-15 16z"/><path d="M5 21 14 12"/></symbol>
+    <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5z"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="15" r="1" fill="currentColor"/><circle cx="8" cy="15" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5L16 9.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 4v11a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.5 2 4 4.5 4.2"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.3 18.8L4 20z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.4-1.8-1.2-2.2-2.2l.8-1-1-2L9 9z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- ============================ A. NAVIGATION ============================ -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav" aria-label="Main navigation" data-i18n-aria-label="nav.main">
+      <a class="brand" href="#home" data-i18n-aria-label="brand.home" aria-label="Yash Cookies, go to top">
+        <svg class="brand__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="14" fill="#B8753A"/>
+          <circle cx="16" cy="16" r="14" fill="none" stroke="#8F5726" stroke-width="1.5"/>
+          <circle cx="11" cy="12" r="2.5" fill="#4A2C20"/><circle cx="20" cy="11" r="2" fill="#4A2C20"/>
+          <circle cx="17" cy="20" r="2.7" fill="#4A2C20"/><circle cx="9" cy="20" r="1.8" fill="#4A2C20"/>
+        </svg>
+        <span class="brand__text">Yash <em>Cookies</em></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-nav="home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" data-nav="about" data-i18n="nav.about">About Us</a></li>
+        <li><a href="#products" data-nav="products" data-i18n="nav.products">Products</a></li>
+        <li><a href="#why" data-nav="why" data-i18n="nav.why">Why Choose Us</a></li>
+        <li><a href="#testimonials" data-nav="testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
+        <li><a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a></li>
+        <li class="nav-links__cta"><a class="btn btn--primary btn--block" href="#products" data-i18n="nav.orderNow">Order Now</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Language selector (its items are built by script.js from the LANGUAGES list) -->
+        <div class="lang" id="langMenu">
+          <button class="lang__btn" id="langBtn" type="button" data-action="toggle-lang"
+                  aria-haspopup="menu" aria-expanded="false" aria-controls="langList"
+                  data-i18n-aria-label="nav.language" aria-label="Choose language">
+            <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+            <span id="langCurrent">EN</span>
+            <svg class="icon icon--sm lang__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <ul class="lang__list" id="langList" role="menu" data-i18n-aria-label="nav.language" aria-label="Choose language"></ul>
+        </div>
+
+        <a class="btn btn--primary btn--sm nav-order" href="#products" data-i18n="nav.orderNow">Order Now</a>
+
+        <button class="icon-btn cart-btn" id="cartBtn" type="button" data-action="open-cart" aria-label="Open shopping cart">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="cart-count" id="cartCount" aria-hidden="true">0</span>
+        </button>
+
+        <button class="icon-btn burger" id="burger" type="button" data-action="toggle-menu"
+                aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================ B. HERO ============================ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow reveal" data-i18n="hero.eyebrow">Handmade in small batches</p>
+          <h1 id="hero-title" class="reveal" style="--i:1" data-i18n="hero.title">Freshly Baked Happiness in Every Bite</h1>
+          <p class="lead reveal" style="--i:2" data-i18n="hero.text">Yash Cookies bakes premium, handcrafted cookies with quality ingredients and a generous helping of love. Taste the difference of cookies made fresh, made with care.</p>
+          <div class="hero__cta reveal" style="--i:3">
+            <a class="btn btn--primary" href="#products">
+              <span data-i18n="hero.cta1">Shop Our Cookies</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#about" data-i18n="hero.cta2">Discover Our Story</a>
+          </div>
+          <ul class="hero__chips reveal" style="--i:4">
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.chip1">Baked fresh</span></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.chip2">Premium ingredients</span></li>
+            <li><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.chip3">Gift-ready packaging</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" style="--i:2">
+          <img class="hero__img" data-art="scene:hero" data-i18n-alt="hero.imageAlt" alt="" width="600" height="560" fetchpriority="high">
+          <img class="deco deco--1" data-art="cookie:matcha" alt="" aria-hidden="true" width="84" height="84">
+          <img class="deco deco--2" data-art="cookie:almond-crunch" alt="" aria-hidden="true" width="84" height="84">
+          <img class="deco deco--3" data-art="cookie:peanut-butter" alt="" aria-hidden="true" width="84" height="84">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ C. ABOUT ============================ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__visual reveal">
+          <div class="about__frame">
+            <img data-art="scene:about" data-i18n-alt="about.imageAlt" alt="" width="560" height="480" loading="lazy">
+          </div>
+        </div>
+        <div class="about__copy">
+          <p class="eyebrow reveal" data-i18n="about.eyebrow">Our story</p>
+          <h2 id="about-title" class="reveal" style="--i:1" data-i18n="about.title">A Little Cookie, A Lot of Love</h2>
+          <p class="reveal" style="--i:2" data-i18n="about.p1">Yash Cookies started with a simple belief: a cookie should taste like home. Every batch is mixed, shaped and baked by hand, so each cookie arrives soft in the centre, golden at the edges and full of flavour.</p>
+          <p class="reveal" style="--i:3" data-i18n="about.p2">We choose quality ingredients, bake in small batches for freshness, and pack every box with care. Your happiness is the final ingredient in everything we make.</p>
+          <ul class="about__points reveal" style="--i:4">
+            <li><span class="tick"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i18n="about.point1">Baked with passion</span></li>
+            <li><span class="tick"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i18n="about.point2">Quality ingredients</span></li>
+            <li><span class="tick"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i18n="about.point3">Fresh, full flavour</span></li>
+            <li><span class="tick"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg></span><span data-i18n="about.point4">Your satisfaction first</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ D. PRODUCTS ============================ -->
+    <section class="section products" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow" data-i18n="products.eyebrow">Our collection</p>
+          <h2 id="products-title" data-i18n="products.title">Our Signature Cookies</h2>
+          <p class="lead" data-i18n="products.subtitle">Handcrafted flavours, baked fresh. Pick your favourites and add them to your cart.</p>
+        </header>
+
+        <div class="toolbar reveal">
+          <!-- Filter buttons are generated by script.js from the CATEGORIES list -->
+          <div class="filters" id="filterBar" role="group" aria-label="Filter cookies by category" data-i18n-aria-label="products.filterLabel"></div>
+          <div class="sort">
+            <label for="sortSelect" data-i18n="products.sortLabel">Sort by</label>
+            <select id="sortSelect">
+              <option value="popularity" data-i18n="sort.popularity">Popularity</option>
+              <option value="priceLow" data-i18n="sort.priceLow">Price: Low to High</option>
+              <option value="priceHigh" data-i18n="sort.priceHigh">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
+        <div class="product-grid" id="productGrid"></div>
+        <noscript><p class="empty">Please turn on JavaScript to browse and order our cookies.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============================ E. WHY CHOOSE US ============================ -->
+    <section class="section why" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow" data-i18n="why.eyebrow">The Yash difference</p>
+          <h2 id="why-title" data-i18n="why.title">Why Choose Us</h2>
+          <p class="lead" data-i18n="why.subtitle">Six reasons we think you'll love our cookies.</p>
+        </header>
+
+        <ul class="features">
+          <li class="feature reveal" style="--i:0">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></span>
+            <h3 data-i18n="f1.title">Freshly Baked</h3>
+            <p data-i18n="f1.text">Baked in small batches so every cookie reaches you fresh.</p>
+          </li>
+          <li class="feature reveal" style="--i:1">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+            <h3 data-i18n="f2.title">Premium Ingredients</h3>
+            <p data-i18n="f2.text">Real butter, quality chocolate and carefully chosen ingredients.</p>
+          </li>
+          <li class="feature reveal" style="--i:2">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-cookie"/></svg></span>
+            <h3 data-i18n="f3.title">Delicious Flavours</h3>
+            <p data-i18n="f3.text">From classic favourites to creative flavours like matcha and red velvet.</p>
+          </li>
+          <li class="feature reveal" style="--i:3">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <h3 data-i18n="f4.title">Made with Love</h3>
+            <p data-i18n="f4.text">Every cookie is shaped by hand with care and a little joy.</p>
+          </li>
+          <li class="feature reveal" style="--i:4">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3 data-i18n="f5.title">Quality You Can Trust</h3>
+            <p data-i18n="f5.text">Consistent recipes and careful checks, batch after batch.</p>
+          </li>
+          <li class="feature reveal" style="--i:5">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span>
+            <h3 data-i18n="f6.title">Carefully Packed</h3>
+            <p data-i18n="f6.text">Sturdy, gift-ready boxes that keep your cookies safe and beautiful.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ F. TESTIMONIALS ============================ -->
+    <section class="section testimonials" id="testimonials" aria-labelledby="testi-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow" data-i18n="testi.eyebrow">Kind words</p>
+          <h2 id="testi-title" data-i18n="testi.title">What Our Customers Say</h2>
+          <p class="sample-notice" data-i18n="testi.sampleNotice">These are sample testimonials for design purposes only. Replace them with real customer reviews before launch.</p>
+        </header>
+
+        <div class="carousel reveal">
+          <div class="carousel__track" id="testiTrack" tabindex="0" role="region" aria-label="Customer reviews" data-i18n-aria-label="testi.region"></div>
+          <div class="carousel__controls">
+            <button class="icon-btn icon-btn--outline" id="testiPrev" type="button" data-action="testi-prev" aria-label="Previous review">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <div class="carousel__dots" id="testiDots"></div>
+            <button class="icon-btn icon-btn--outline" id="testiNext" type="button" data-action="testi-next" aria-label="Next review">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ G. SPECIAL OFFERS ============================ -->
+    <section class="offer" id="offers" data-spy-as="products" aria-labelledby="offer-title">
+      <div class="container">
+        <div class="offer__panel reveal">
+          <div class="offer__copy">
+            <p class="eyebrow eyebrow--light" data-i18n="offer.eyebrow">Special offer</p>
+            <h2 id="offer-title" data-i18n="offer.title">Sweeten Your Day!</h2>
+            <p data-i18n="offer.text">Discover your favourite cookies and enjoy a little happiness in every bite.</p>
+            <a class="btn btn--light" href="#products">
+              <span data-i18n="offer.cta">Shop Now</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+          <div class="offer__visual" aria-hidden="true">
+            <img class="offer__img" data-art="scene:offer" alt="" width="520" height="440" loading="lazy">
+            <img class="deco deco--4" data-art="cookie:classic-choc-chip" alt="" width="70" height="70" loading="lazy">
+            <img class="deco deco--5" data-art="cookie:butter" alt="" width="70" height="70" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ H. CONTACT ============================ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow" data-i18n="contact.eyebrow">Get in touch</p>
+          <h2 id="contact-title" data-i18n="contact.title">Let's Talk Cookies</h2>
+          <p class="lead" data-i18n="contact.subtitle">Questions, custom orders or gifting ideas? Send us a message.</p>
+        </header>
+
+        <div class="contact__grid">
+          <!-- Business details: edit them once in script.js (SITE settings) -->
+          <aside class="contact__info reveal">
+            <ul class="info-list">
+              <li><span class="info-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                <div><strong data-i18n="info.email">Email</strong><a data-site="email" href="#">yashnexperts24@gmail.com</a></div></li>
+              <li><span class="info-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                <div><strong data-i18n="info.phone">Phone</strong><a data-site="phone" href="#">+60 12-345 9876</a></div></li>
+              <li><span class="info-list__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                <div><strong data-i18n="info.location">Location</strong><span data-site="address">Kuala Lumpur, Malaysia</span></div></li>
+            </ul>
+            <p class="info-follow" data-i18n="info.follow">Follow us</p>
+            <ul class="social">
+              <li><a data-social="instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+              <li><a data-social="facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+              <li><a data-social="tiktok" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+              <li><a data-social="whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a></li>
+            </ul>
+          </aside>
+
+          <form class="contact__form reveal" id="contactForm" novalidate style="--i:1">
+            <div class="field" data-field="name">
+              <label for="contactName" data-i18n="form.name">Full name</label>
+              <input id="contactName" name="name" type="text" autocomplete="name" required aria-required="true"
+                     aria-describedby="contactNameError" placeholder="Your name" data-i18n-placeholder="form.namePh">
+              <p class="field__error" id="contactNameError" hidden></p>
+            </div>
+            <div class="field" data-field="email">
+              <label for="contactEmail" data-i18n="form.email">Email address</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" required aria-required="true"
+                     aria-describedby="contactEmailError" placeholder="you@example.com" data-i18n-placeholder="form.emailPh">
+              <p class="field__error" id="contactEmailError" hidden></p>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="contactPhone" data-i18n="form.phone">Phone number (optional)</label>
+              <input id="contactPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel"
+                     aria-describedby="contactPhoneError" placeholder="+60 12-345 6789" data-i18n-placeholder="form.phonePh">
+              <p class="field__error" id="contactPhoneError" hidden></p>
+            </div>
+            <div class="field" data-field="message">
+              <label for="contactMessage" data-i18n="form.message">Message</label>
+              <textarea id="contactMessage" name="message" rows="5" required aria-required="true"
+                        aria-describedby="contactMessageError" placeholder="Tell us what you'd like to order or ask…" data-i18n-placeholder="form.messagePh"></textarea>
+              <p class="field__error" id="contactMessageError" hidden></p>
+            </div>
+
+            <button class="btn btn--primary" type="submit">
+              <span data-i18n="form.submit">Send Message</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden>
+              <p id="formStatusText"></p>
+              <a class="btn btn--primary btn--sm" id="mailLink" href="#" hidden data-i18n="form.openMail">Open in my email app</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ I. FOOTER ============================ -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--light" href="#home" data-i18n-aria-label="brand.home" aria-label="Yash Cookies, go to top">
+          <svg class="brand__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="14" fill="#B8753A"/><circle cx="11" cy="12" r="2.5" fill="#4A2C20"/><circle cx="20" cy="11" r="2" fill="#4A2C20"/>
+            <circle cx="17" cy="20" r="2.7" fill="#4A2C20"/><circle cx="9" cy="20" r="1.8" fill="#4A2C20"/>
+          </svg>
+          <span class="brand__text">Yash <em>Cookies</em></span>
+        </a>
+        <p data-i18n="footer.about">Premium handmade cookies, baked fresh with quality ingredients and a lot of love.</p>
+        <ul class="social" aria-label="Social media" data-i18n-aria-label="footer.social">
+          <li><a data-social="instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a data-social="facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+          <li><a data-social="tiktok" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+          <li><a data-social="whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a></li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-labelledby="footer-links-title">
+        <h2 id="footer-links-title" data-i18n="footer.links">Quick Links</h2>
+        <ul>
+          <li><a href="#home" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" data-i18n="nav.about">About Us</a></li>
+          <li><a href="#products" data-i18n="nav.products">Products</a></li>
+          <li><a href="#why" data-i18n="nav.why">Why Choose Us</a></li>
+          <li><a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 data-i18n="footer.contact">Contact</h2>
+        <ul>
+          <li><a data-site="email" href="#">yashnexperts24@gmail.com</a></li>
+          <li><a data-site="phone" href="#">+60 12-345 9876</a></li>
+          <li><span data-site="address">Kuala Lumpur, Malaysia</span></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2 data-i18n="footer.newsletter">Newsletter</h2>
+        <p data-i18n="footer.newsletterText">Be the first to hear about new flavours and seasonal treats.</p>
+        <form class="newsletter" id="newsletterForm" novalidate>
+          <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailPh">Your email address</label>
+          <input id="newsletterEmail" type="email" autocomplete="email" placeholder="Your email address" data-i18n-placeholder="footer.emailPh" aria-describedby="newsletterMsg">
+          <button class="btn btn--caramel btn--sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+        </form>
+        <p class="newsletter__msg" id="newsletterMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p data-i18n="footer.copy">© 2026 Yash Cookies. All rights reserved.</p>
+      <ul>
+        <li><button class="link-btn" type="button" data-action="open-legal" data-legal="privacy" data-i18n="footer.privacy">Privacy Policy</button></li>
+        <li><button class="link-btn" type="button" data-action="open-legal" data-legal="terms" data-i18n="footer.terms">Terms &amp; Conditions</button></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ============================ CART DRAWER ============================ -->
+  <div class="overlay" id="overlay" data-action="close-layer" aria-hidden="true"></div>
+
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <header class="drawer__head">
+      <div>
+        <h2 id="cartTitle" data-i18n="cart.title">Your Cart</h2>
+        <p class="drawer__count" id="cartCountLabel"></p>
+      </div>
+      <button class="icon-btn" type="button" data-action="close-layer" data-close-first aria-label="Close cart" data-i18n-aria-label="cart.close">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </header>
+    <div class="drawer__body" id="cartItems"></div>
+    <footer class="drawer__foot" id="cartFooter"></footer>
+  </aside>
+
+  <!-- ============================ MODAL (quick view, checkout demo, legal) ============================ -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-btn modal__close" type="button" data-action="close-layer" data-close-first aria-label="Close" data-i18n-aria-label="modal.close">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Small pop-up messages ("added to cart", "language changed") -->
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
